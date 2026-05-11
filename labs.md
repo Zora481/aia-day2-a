@@ -103,6 +103,8 @@ code -d ../extra/lab1-code-v2.txt agent1.py
 
 ![Fake place fix](./images/aa91.png?raw=true "Fake place fix")
 
+<br><br>
+
 11.  Now, run the agent again and put in a fake location. This time, the agent should call geocode_location first, see an error come back in the observation, skip the get_weather call entirely, and produce a Final: answer telling you the location couldn't be found. When done running the agent, just enter "exit".
 
 ![Fake place rerun](./images/aia2a22.png?raw=true "Fake place rerun")
