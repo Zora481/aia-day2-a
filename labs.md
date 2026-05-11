@@ -89,7 +89,7 @@ python agent1.py
 
 <br><br>
 
-9. Now try putting in a name that isn't a real place - for example *Atlantis* or *Narnia*. The model will likely try to guess coordinates on its own and follow up by fetching weather for `(0, 0)` (a point in the Atlantic Ocean) and return nonsense.
+9. Now try putting in a name that isn't a real place - for example *Atlantis*. The model will likely try to guess coordinates on its own and follow up by fetching weather for `(0, 0)` (a point in the Atlantic Ocean) and return nonsense.
 
 ![Fake place](./images/aa90.png?raw=true "Fake place") 
 
