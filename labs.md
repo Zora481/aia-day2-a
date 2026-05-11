@@ -1,7 +1,7 @@
 # Enterprise AI Accelerator Workshop
 ## Day 2 - Part 1 - AI Agents
 ## Session labs 
-## Revision 1.10 - 05/11/26
+## Revision 1.11 - 05/11/26
 
 **Follow the startup instructions in the README.md file IF NOT ALREADY DONE!**
 
@@ -91,7 +91,7 @@ python agent1.py
 
 9. Now try putting in a name that isn't a real place - for example *Atlantis*. The model will likely try to guess coordinates on its own and follow up by fetching weather for `(0, 0)` (a point in the Atlantic Ocean) and return nonsense.
 
-![Fake place](./images/aa90.png?raw=true "Fake place") 
+![Fake place](./images/aia2a21.png?raw=true "Fake place") 
 
 <br><br>
 
@@ -101,11 +101,11 @@ python agent1.py
 code -d ../extra/lab1-code-v2.txt agent1.py
 ```
 
-![Fake place](./images/aa91.png?raw=true "Fake place")
+![Fake place fix](./images/aa91.png?raw=true "Fake place fix")
 
 11.  Now, run the agent again and put in a fake location. This time, the agent should call geocode_location first, see an error come back in the observation, skip the get_weather call entirely, and produce a Final: answer telling you the location couldn't be found. When done running the agent, just enter "exit".
 
-![Fake place rerun](./images/aa89.png?raw=true "Fake place rerun")
+![Fake place rerun](./images/aia2a22.png?raw=true "Fake place rerun")
 
 <br><br>
 <p align="center">
