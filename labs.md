@@ -366,10 +366,11 @@ The agent understands "national" refers to shipping without you saying "national
 
 10. Test the agent's special features:
    - Type `clear` to reset memory and start fresh
-   - Ask about something NOT in docs: `What's the CEO's favorite color?`
    - Then go back to a previous topic: `What about returns?`
 
-![Follow-up](./images/aia2a1.png?raw=true "Follow-up")
+![Follow-up](./images/aia2a23.png?raw=true "Follow-up")
+
+Notice that it did not try to pull in any details from our previous conversations.
 
 <br><br>
 
