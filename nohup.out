@@ -1,0 +1,1188 @@
+time=2026-05-14T15:11:10.493Z level=INFO source=routes.go:1742 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/home/vscode/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+time=2026-05-14T15:11:10.493Z level=INFO source=routes.go:1744 msg="Ollama cloud disabled: false"
+time=2026-05-14T15:11:10.495Z level=INFO source=images.go:477 msg="total blobs: 8"
+time=2026-05-14T15:11:10.495Z level=INFO source=images.go:484 msg="total unused blobs removed: 0"
+time=2026-05-14T15:11:10.496Z level=INFO source=routes.go:1800 msg="Listening on 127.0.0.1:11434 (version 0.19.0)"
+time=2026-05-14T15:11:10.497Z level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-05-14T15:11:10.497Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --port 46799"
+time=2026-05-14T15:11:14.398Z level=INFO source=types.go:60 msg="inference compute" id=cpu library=cpu compute="" name=cpu description=cpu libdirs=ollama driver="" pci_id="" type="" total="15.6 GiB" available="6.9 GiB"
+time=2026-05-14T15:11:14.398Z level=INFO source=routes.go:1850 msg="vram-based default context" total_vram="0 B" default_num_ctx=4096
+[GIN] 2026/05/14 - 15:11:38 | 200 |      83.766µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/05/14 - 15:11:38 | 200 |    1.098568ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 15:11:38 | 200 |     592.935µs |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 15:11:38 | 200 |     806.323µs |       127.0.0.1 | GET      "/api/tags"
+time=2026-05-14T15:11:38.421Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-05-14T15:11:38.917Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff --port 34197"
+time=2026-05-14T15:11:38.917Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="7.8 GiB" free_swap="0 B"
+time=2026-05-14T15:11:38.917Z level=INFO source=server.go:499 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-14T15:11:38.917Z level=INFO source=device.go:245 msg="model weights" device=CPU size="1.9 GiB"
+time=2026-05-14T15:11:38.918Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="448.0 MiB"
+time=2026-05-14T15:11:38.918Z level=INFO source=device.go:272 msg="total memory" size="2.3 GiB"
+time=2026-05-14T15:11:38.937Z level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T15:11:38.946Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T15:11:38.947Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:34197"
+time=2026-05-14T15:11:38.951Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T15:11:38.951Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T15:11:38.951Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 3072
+print_info: n_embd_inp       = 3072
+print_info: n_layer          = 28
+print_info: n_head           = 24
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 3
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 500000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 3B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors:          CPU model buffer size =  1918.35 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_seq     = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 500000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.50 MiB
+llama_kv_cache:        CPU KV buffer size =   448.00 MiB
+llama_kv_cache: size =  448.00 MiB (  4096 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:        CPU compute buffer size =   256.50 MiB
+llama_context: graph nodes  = 875
+llama_context: graph splits = 1
+time=2026-05-14T15:11:41.235Z level=INFO source=server.go:1390 msg="llama runner started in 2.32 seconds"
+time=2026-05-14T15:11:41.235Z level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-05-14T15:11:41.235Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T15:11:41.236Z level=INFO source=server.go:1390 msg="llama runner started in 2.32 seconds"
+[GIN] 2026/05/14 - 15:11:45 | 200 |  7.515268173s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:11:53 | 200 |  7.526909115s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:11:54 | 200 |   1.65273224s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:11:57 | 200 |   2.61458976s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 15:12:04 | 200 |  6.813066106s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:10 | 200 |  5.822282167s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:16 | 200 |   6.42600094s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:19 | 200 |  2.487565357s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:20 | 200 |  3.601035336s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:21 | 200 |  4.758630924s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T15:12:21.510Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+llama_model_loader: loaded meta data with 30 key-value pairs and 147 tensors from /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 1B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 1B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 16
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  18:                          general.file_type u32              = 7
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   34 tensors
+llama_model_loader: - type q8_0:  113 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q8_0
+print_info: file size   = 1.22 GiB (8.50 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 1.24 B
+print_info: general.name     = Llama 3.2 1B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-05-14T15:12:21.893Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 --port 43983"
+time=2026-05-14T15:12:21.897Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="7.6 GiB" free_swap="0 B"
+time=2026-05-14T15:12:21.897Z level=INFO source=server.go:499 msg="loading model" "model layers"=17 requested=-1
+time=2026-05-14T15:12:21.897Z level=INFO source=device.go:245 msg="model weights" device=CPU size="1.2 GiB"
+time=2026-05-14T15:12:21.897Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="128.0 MiB"
+time=2026-05-14T15:12:21.897Z level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+time=2026-05-14T15:12:21.938Z level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T15:12:21.948Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T15:12:21.949Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:43983"
+time=2026-05-14T15:12:21.952Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T15:12:21.954Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T15:12:21.956Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 30 key-value pairs and 147 tensors from /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 1B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 1B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 16
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  18:                          general.file_type u32              = 7
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   34 tensors
+llama_model_loader: - type q8_0:  113 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q8_0
+print_info: file size   = 1.22 GiB (8.50 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 2048
+print_info: n_embd_inp       = 2048
+print_info: n_layer          = 16
+print_info: n_head           = 32
+print_info: n_head_kv        = 8
+print_info: n_rot            = 64
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 64
+print_info: n_embd_head_v    = 64
+print_info: n_gqa            = 4
+print_info: n_embd_k_gqa     = 512
+print_info: n_embd_v_gqa     = 512
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 500000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 1B
+print_info: model params     = 1.24 B
+print_info: general.name     = Llama 3.2 1B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors:          CPU model buffer size =  1252.41 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_seq     = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 500000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.50 MiB
+llama_kv_cache:        CPU KV buffer size =   128.00 MiB
+llama_kv_cache: size =  128.00 MiB (  4096 cells,  16 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):   64.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:        CPU compute buffer size =   258.50 MiB
+llama_context: graph nodes  = 503
+llama_context: graph splits = 1
+time=2026-05-14T15:12:25.223Z level=INFO source=server.go:1390 msg="llama runner started in 3.33 seconds"
+time=2026-05-14T15:12:25.223Z level=INFO source=sched.go:561 msg="loaded runners" count=2
+time=2026-05-14T15:12:25.223Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T15:12:25.224Z level=INFO source=server.go:1390 msg="llama runner started in 3.33 seconds"
+[GIN] 2026/05/14 - 15:12:26 | 200 |  5.476076238s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:30 | 200 |  3.249999972s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:31 | 200 |  1.059825705s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:32 | 200 |  1.370628668s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 15:12:35 | 200 |  3.371849942s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:37 | 200 |  2.101583896s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:41 | 200 |  3.263656321s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:42 | 200 |   1.75161401s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:44 | 200 |  2.880458599s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:45 | 200 |   3.91085977s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 15:12:45 | 200 |     612.532µs |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 15:12:45 | 200 |     623.692µs |       127.0.0.1 | GET      "/api/tags"
+time=2026-05-14T15:12:45.762Z level=INFO source=download.go:179 msg="downloading 970aa74c0a90 in 3 100 MB part(s)"
+time=2026-05-14T15:12:48.083Z level=INFO source=download.go:179 msg="downloading c71d239df917 in 1 11 KB part(s)"
+time=2026-05-14T15:12:49.332Z level=INFO source=download.go:179 msg="downloading ce4a164fc046 in 1 17 B part(s)"
+time=2026-05-14T15:12:50.590Z level=INFO source=download.go:179 msg="downloading 31df23ea7daa in 1 420 B part(s)"
+[GIN] 2026/05/14 - 15:12:51 | 200 |  6.750430385s |       127.0.0.1 | POST     "/api/pull"
+time=2026-05-14T15:12:51.911Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+time=2026-05-14T15:12:51.924Z level=WARN source=server.go:169 msg="requested context size too large for model" num_ctx=8192 n_ctx_train=2048
+time=2026-05-14T15:12:51.925Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --model /home/vscode/.ollama/models/blobs/sha256-970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6 --port 35715"
+time=2026-05-14T15:12:51.925Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="6.0 GiB" free_swap="0 B"
+time=2026-05-14T15:12:51.925Z level=INFO source=server.go:759 msg="loading model" "model layers"=13 requested=-1
+time=2026-05-14T15:12:51.939Z level=INFO source=runner.go:1411 msg="starting ollama engine"
+time=2026-05-14T15:12:51.939Z level=INFO source=runner.go:1446 msg="Server listening on 127.0.0.1:35715"
+time=2026-05-14T15:12:51.947Z level=INFO source=runner.go:1284 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T15:12:51.953Z level=INFO source=ggml.go:136 msg="" architecture=nomic-bert file_type=F16 name=nomic-embed-text-v1.5 description="" num_tensors=112 num_key_values=25
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T15:12:51.960Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T15:12:51.961Z level=WARN source=runner.go:1219 msg="model does not support caching, setting batch size to context length" batch_size=2048
+time=2026-05-14T15:12:51.962Z level=INFO source=runner.go:1284 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T15:12:51.968Z level=WARN source=runner.go:1219 msg="model does not support caching, setting batch size to context length" batch_size=2048
+time=2026-05-14T15:12:51.969Z level=INFO source=runner.go:1284 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T15:12:51.970Z level=INFO source=ggml.go:482 msg="offloading 0 repeating layers to GPU"
+time=2026-05-14T15:12:51.970Z level=INFO source=ggml.go:486 msg="offloading output layer to CPU"
+time=2026-05-14T15:12:51.970Z level=INFO source=ggml.go:494 msg="offloaded 0/13 layers to GPU"
+time=2026-05-14T15:12:51.970Z level=INFO source=device.go:245 msg="model weights" device=CPU size="305.6 MiB"
+time=2026-05-14T15:12:51.970Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="234.0 MiB"
+time=2026-05-14T15:12:51.970Z level=INFO source=device.go:272 msg="total memory" size="539.6 MiB"
+time=2026-05-14T15:12:51.970Z level=INFO source=sched.go:561 msg="loaded runners" count=3
+time=2026-05-14T15:12:51.970Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T15:12:51.973Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-14T15:12:52.224Z level=INFO source=server.go:1390 msg="llama runner started in 0.30 seconds"
+[GIN] 2026/05/14 - 15:12:52 | 200 |  418.899612ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/05/14 - 16:16:56 | 200 |  22.72052096s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 16:17:03 | 200 |  6.575356665s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 16:17:35 | 200 |  4.678097769s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 16:17:59 | 200 |  6.267473851s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 16:19:38 | 200 | 34.701454186s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 17:35:25 | 200 |      36.618µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/05/14 - 17:35:25 | 200 |     882.115µs |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 17:37:33 | 200 |     823.646µs |       127.0.0.1 | GET      "/api/tags"
+time=2026-05-14T17:37:47.489Z level=WARN source=types.go:976 msg="invalid option provided" option=max_tokens
+[GIN] 2026/05/14 - 17:38:02 | 200 |  15.46618869s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T17:38:30.898Z level=WARN source=types.go:976 msg="invalid option provided" option=max_tokens
+[GIN] 2026/05/14 - 17:38:46 | 200 | 16.242750551s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T17:39:06.197Z level=WARN source=types.go:976 msg="invalid option provided" option=max_tokens
+[GIN] 2026/05/14 - 17:39:22 | 200 | 16.319301159s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T17:39:46.154Z level=WARN source=types.go:976 msg="invalid option provided" option=max_tokens
+[GIN] 2026/05/14 - 17:40:09 | 200 | 23.422661835s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T17:40:45.805Z level=WARN source=types.go:976 msg="invalid option provided" option=max_tokens
+[GIN] 2026/05/14 - 17:41:10 | 200 | 24.675775677s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T18:04:35.838Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-05-14T18:04:36.204Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff --port 35847"
+time=2026-05-14T18:04:36.204Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="10.9 GiB" free_swap="0 B"
+time=2026-05-14T18:04:36.204Z level=INFO source=server.go:499 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-14T18:04:36.204Z level=INFO source=device.go:245 msg="model weights" device=CPU size="1.9 GiB"
+time=2026-05-14T18:04:36.204Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="224.0 MiB"
+time=2026-05-14T18:04:36.205Z level=INFO source=device.go:272 msg="total memory" size="2.1 GiB"
+time=2026-05-14T18:04:36.218Z level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T18:04:36.225Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T18:04:36.226Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:35847"
+time=2026-05-14T18:04:36.237Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T18:04:36.237Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T18:04:36.237Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 3072
+print_info: n_embd_inp       = 3072
+print_info: n_layer          = 28
+print_info: n_head           = 24
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 3
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 500000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 3B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors:          CPU model buffer size =  1918.35 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 2048
+llama_context: n_ctx_seq     = 2048
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 500000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (2048) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.50 MiB
+llama_kv_cache:        CPU KV buffer size =   224.00 MiB
+llama_kv_cache: size =  224.00 MiB (  2048 cells,  28 layers,  1/1 seqs), K (f16):  112.00 MiB, V (f16):  112.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:        CPU compute buffer size =   280.51 MiB
+llama_context: graph nodes  = 875
+llama_context: graph splits = 1
+time=2026-05-14T18:04:41.764Z level=INFO source=server.go:1390 msg="llama runner started in 5.56 seconds"
+time=2026-05-14T18:04:41.764Z level=INFO source=sched.go:561 msg="loaded runners" count=3
+time=2026-05-14T18:04:41.764Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T18:04:41.764Z level=INFO source=server.go:1390 msg="llama runner started in 5.56 seconds"
+[GIN] 2026/05/14 - 18:04:56 | 200 | 20.946688973s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:05:15 | 200 | 18.502501203s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:05:36 | 200 |  8.362489087s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:05:50 | 200 | 13.769410724s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:06:04 | 200 |  14.20180404s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:06:39 | 200 |  8.904093486s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:06:49 | 500 |  9.763358756s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:07:35 | 200 |  8.155186222s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 18:07:54 | 200 | 15.463441867s |       127.0.0.1 | POST     "/api/chat"
+time=2026-05-14T19:18:34.994Z level=INFO source=routes.go:1742 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/home/vscode/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+time=2026-05-14T19:18:35.245Z level=INFO source=routes.go:1744 msg="Ollama cloud disabled: false"
+time=2026-05-14T19:18:35.494Z level=INFO source=images.go:477 msg="total blobs: 12"
+time=2026-05-14T19:18:35.495Z level=INFO source=images.go:484 msg="total unused blobs removed: 0"
+time=2026-05-14T19:18:35.495Z level=INFO source=routes.go:1800 msg="Listening on 127.0.0.1:11434 (version 0.19.0)"
+time=2026-05-14T19:18:35.889Z level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-05-14T19:18:35.904Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --port 43227"
+time=2026-05-14T19:18:36.491Z level=INFO source=types.go:60 msg="inference compute" id=cpu library=cpu compute="" name=cpu description=cpu libdirs=ollama driver="" pci_id="" type="" total="15.6 GiB" available="15.3 GiB"
+time=2026-05-14T19:18:36.491Z level=INFO source=routes.go:1850 msg="vram-based default context" total_vram="0 B" default_num_ctx=4096
+[GIN] 2026/05/14 - 19:19:36 | 200 |      86.429µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/05/14 - 19:19:36 | 200 |    3.616399ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 19:19:36 | 200 |     680.895µs |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/05/14 - 19:19:36 | 200 |     689.689µs |       127.0.0.1 | GET      "/api/tags"
+time=2026-05-14T19:19:37.450Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-05-14T19:19:37.894Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff --port 38285"
+time=2026-05-14T19:19:37.895Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="14.7 GiB" free_swap="0 B"
+time=2026-05-14T19:19:37.895Z level=INFO source=server.go:499 msg="loading model" "model layers"=29 requested=-1
+time=2026-05-14T19:19:37.895Z level=INFO source=device.go:245 msg="model weights" device=CPU size="1.9 GiB"
+time=2026-05-14T19:19:37.895Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="448.0 MiB"
+time=2026-05-14T19:19:37.895Z level=INFO source=device.go:272 msg="total memory" size="2.3 GiB"
+time=2026-05-14T19:19:37.912Z level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T19:19:37.919Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T19:19:37.920Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:38285"
+time=2026-05-14T19:19:37.929Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T19:19:37.929Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T19:19:37.929Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 30 key-value pairs and 255 tensors from /home/vscode/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 3B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 3B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 28
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 3072
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 24
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                          general.file_type u32              = 15
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   58 tensors
+llama_model_loader: - type q4_K:  168 tensors
+llama_model_loader: - type q6_K:   29 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 1.87 GiB (5.01 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 3072
+print_info: n_embd_inp       = 3072
+print_info: n_layer          = 28
+print_info: n_head           = 24
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 3
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 500000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 3B
+print_info: model params     = 3.21 B
+print_info: general.name     = Llama 3.2 3B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors:          CPU model buffer size =  1918.35 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_seq     = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 500000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.50 MiB
+llama_kv_cache:        CPU KV buffer size =   448.00 MiB
+llama_kv_cache: size =  448.00 MiB (  4096 cells,  28 layers,  1/1 seqs), K (f16):  224.00 MiB, V (f16):  224.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:        CPU compute buffer size =   256.50 MiB
+llama_context: graph nodes  = 875
+llama_context: graph splits = 1
+time=2026-05-14T19:21:39.877Z level=INFO source=server.go:1390 msg="llama runner started in 121.98 seconds"
+time=2026-05-14T19:21:39.878Z level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-05-14T19:21:39.878Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T19:21:39.878Z level=INFO source=server.go:1390 msg="llama runner started in 121.98 seconds"
+[GIN] 2026/05/14 - 19:21:42 | 200 |          2m6s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:21:48 | 200 |  5.692631063s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:21:50 | 200 |  1.591430381s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:21:52 | 200 |  2.385269267s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 19:21:58 | 200 |  6.193270311s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:22:03 | 200 |  5.142090578s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:22:09 | 200 |   5.80222057s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:22:11 | 200 |  2.197932867s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:22:12 | 200 |  3.250558955s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:22:13 | 200 |   4.30933556s |       127.0.0.1 | POST     "/api/generate"
+time=2026-05-14T19:22:14.762Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+llama_model_loader: loaded meta data with 30 key-value pairs and 147 tensors from /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 1B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 1B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 16
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  18:                          general.file_type u32              = 7
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   34 tensors
+llama_model_loader: - type q8_0:  113 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q8_0
+print_info: file size   = 1.22 GiB (8.50 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 1.24 B
+print_info: general.name     = Llama 3.2 1B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-05-14T19:22:15.218Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --model /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 --port 40871"
+time=2026-05-14T19:22:15.218Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="9.1 GiB" free_swap="0 B"
+time=2026-05-14T19:22:15.218Z level=INFO source=server.go:499 msg="loading model" "model layers"=17 requested=-1
+time=2026-05-14T19:22:15.219Z level=INFO source=device.go:245 msg="model weights" device=CPU size="1.2 GiB"
+time=2026-05-14T19:22:15.219Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="128.0 MiB"
+time=2026-05-14T19:22:15.219Z level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+time=2026-05-14T19:22:15.234Z level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T19:22:15.241Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T19:22:15.241Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:40871"
+time=2026-05-14T19:22:15.252Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T19:22:15.252Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T19:22:15.253Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 30 key-value pairs and 147 tensors from /home/vscode/.ollama/models/blobs/sha256-74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Llama 3.2 1B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Llama-3.2
+llama_model_loader: - kv   5:                         general.size_label str              = 1B
+llama_model_loader: - kv   6:                               general.tags arr[str,6]       = ["facebook", "meta", "pytorch", "llam...
+llama_model_loader: - kv   7:                          general.languages arr[str,8]       = ["en", "de", "fr", "it", "pt", "hi", ...
+llama_model_loader: - kv   8:                          llama.block_count u32              = 16
+llama_model_loader: - kv   9:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  10:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv  11:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  12:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  13:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  14:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  15:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  16:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  17:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  18:                          general.file_type u32              = 7
+llama_model_loader: - kv  19:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  20:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = llama-bpe
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 128009
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if custom_tools ...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:   34 tensors
+llama_model_loader: - type q8_0:  113 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q8_0
+print_info: file size   = 1.22 GiB (8.50 BPW) 
+load: printing all EOG tokens:
+load:   - 128001 ('<|end_of_text|>')
+load:   - 128008 ('<|eom_id|>')
+load:   - 128009 ('<|eot_id|>')
+load: special tokens cache size = 256
+load: token to piece cache size = 0.7999 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 2048
+print_info: n_embd_inp       = 2048
+print_info: n_layer          = 16
+print_info: n_head           = 32
+print_info: n_head_kv        = 8
+print_info: n_rot            = 64
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 64
+print_info: n_embd_head_v    = 64
+print_info: n_gqa            = 4
+print_info: n_embd_k_gqa     = 512
+print_info: n_embd_v_gqa     = 512
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 500000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 1B
+print_info: model params     = 1.24 B
+print_info: general.name     = Llama 3.2 1B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 128256
+print_info: n_merges         = 280147
+print_info: BOS token        = 128000 '<|begin_of_text|>'
+print_info: EOS token        = 128009 '<|eot_id|>'
+print_info: EOT token        = 128009 '<|eot_id|>'
+print_info: EOM token        = 128008 '<|eom_id|>'
+print_info: LF token         = 198 'Ċ'
+print_info: EOG token        = 128001 '<|end_of_text|>'
+print_info: EOG token        = 128008 '<|eom_id|>'
+print_info: EOG token        = 128009 '<|eot_id|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors:          CPU model buffer size =  1252.41 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_seq     = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 500000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.50 MiB
+llama_kv_cache:        CPU KV buffer size =   128.00 MiB
+llama_kv_cache: size =  128.00 MiB (  4096 cells,  16 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):   64.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:        CPU compute buffer size =   258.50 MiB
+llama_context: graph nodes  = 503
+llama_context: graph splits = 1
+time=2026-05-14T19:23:54.891Z level=INFO source=server.go:1390 msg="llama runner started in 99.67 seconds"
+time=2026-05-14T19:23:54.891Z level=INFO source=sched.go:561 msg="loaded runners" count=2
+time=2026-05-14T19:23:54.891Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T19:23:54.891Z level=INFO source=server.go:1390 msg="llama runner started in 99.67 seconds"
+[GIN] 2026/05/14 - 19:23:56 | 200 |         1m42s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:23:59 | 200 |  3.256861125s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:00 | 200 |  1.132308625s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:02 | 200 |  1.254206264s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/05/14 - 19:24:05 | 200 |  3.369554251s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:07 | 200 |  2.065000379s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:10 | 200 |  3.294851338s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:12 | 200 |  1.587080302s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:13 | 200 |  2.710842199s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:14 | 200 |  3.835292554s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:24:14 | 200 |     863.688µs |       127.0.0.1 | GET      "/api/tags"
+time=2026-05-14T19:24:14.827Z level=WARN source=cpu_linux.go:130 msg="failed to parse CPU allowed micro secs" error="strconv.ParseInt: parsing \"max\": invalid syntax"
+time=2026-05-14T19:24:14.842Z level=WARN source=server.go:169 msg="requested context size too large for model" num_ctx=8192 n_ctx_train=2048
+time=2026-05-14T19:24:14.842Z level=INFO source=server.go:432 msg="starting runner" cmd="/usr/local/bin/ollama runner --ollama-engine --model /home/vscode/.ollama/models/blobs/sha256-970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6 --port 43761"
+time=2026-05-14T19:24:14.843Z level=INFO source=sched.go:484 msg="system memory" total="15.6 GiB" free="7.1 GiB" free_swap="0 B"
+time=2026-05-14T19:24:14.843Z level=INFO source=server.go:759 msg="loading model" "model layers"=13 requested=-1
+time=2026-05-14T19:24:14.856Z level=INFO source=runner.go:1411 msg="starting ollama engine"
+time=2026-05-14T19:24:14.856Z level=INFO source=runner.go:1446 msg="Server listening on 127.0.0.1:43761"
+time=2026-05-14T19:24:14.864Z level=INFO source=runner.go:1284 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T19:24:14.870Z level=INFO source=ggml.go:136 msg="" architecture=nomic-bert file_type=F16 name=nomic-embed-text-v1.5 description="" num_tensors=112 num_key_values=25
+load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-haswell.so
+time=2026-05-14T19:24:14.879Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+time=2026-05-14T19:24:14.880Z level=WARN source=runner.go:1219 msg="model does not support caching, setting batch size to context length" batch_size=2048
+time=2026-05-14T19:24:14.882Z level=INFO source=runner.go:1284 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T19:24:14.889Z level=WARN source=runner.go:1219 msg="model does not support caching, setting batch size to context length" batch_size=2048
+time=2026-05-14T19:24:14.890Z level=INFO source=runner.go:1284 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:2048 KvCacheType: NumThreads:2 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-05-14T19:24:14.890Z level=INFO source=device.go:245 msg="model weights" device=CPU size="305.6 MiB"
+time=2026-05-14T19:24:14.890Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="234.0 MiB"
+time=2026-05-14T19:24:14.890Z level=INFO source=device.go:272 msg="total memory" size="539.6 MiB"
+time=2026-05-14T19:24:14.890Z level=INFO source=ggml.go:482 msg="offloading 0 repeating layers to GPU"
+time=2026-05-14T19:24:14.890Z level=INFO source=ggml.go:486 msg="offloading output layer to CPU"
+time=2026-05-14T19:24:14.890Z level=INFO source=ggml.go:494 msg="offloaded 0/13 layers to GPU"
+time=2026-05-14T19:24:14.890Z level=INFO source=sched.go:561 msg="loaded runners" count=3
+time=2026-05-14T19:24:14.890Z level=INFO source=server.go:1352 msg="waiting for llama runner to start responding"
+time=2026-05-14T19:24:14.910Z level=INFO source=server.go:1386 msg="waiting for server to become available" status="llm server loading model"
+time=2026-05-14T19:24:26.206Z level=INFO source=server.go:1390 msg="llama runner started in 11.36 seconds"
+[GIN] 2026/05/14 - 19:24:26 | 200 | 11.534651298s |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/05/14 - 19:53:26 | 200 |         1m53s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:53:26 | 200 |  176.505881ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:26 | 200 |   178.04003ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:26 | 200 |  165.695163ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:26 | 200 |   211.10154ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:27 | 200 |  161.567686ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:39 | 200 | 13.096857201s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:53:39 | 200 |  193.244913ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:39 | 200 |  204.159431ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:39 | 200 |  138.472515ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:40 | 200 |  133.135825ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:53:40 | 200 |  141.394799ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:54:35 | 200 |  5.482752746s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:54:36 | 200 |  179.692429ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:54:36 | 200 |   182.48906ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:54:36 | 200 |  189.140561ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:54:36 | 200 |  160.939534ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:54:36 | 200 |  244.593543ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:06 | 200 | 30.219422599s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:55:06 | 200 |  187.958228ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:06 | 200 |  188.202508ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:06 | 200 |  145.698142ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:06 | 200 |  140.377202ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:06 | 200 |  145.060446ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:31 | 200 | 10.191640133s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:55:31 | 200 |  185.881389ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:31 | 200 |   190.31313ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:31 | 200 |  186.163306ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:31 | 200 |  240.162375ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:32 | 200 |  251.085962ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:52 | 200 | 20.734779047s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:55:52 | 200 |   189.49918ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:52 | 200 |  189.807671ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:52 | 200 |  141.284609ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:52 | 200 |   137.72767ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:55:52 | 200 |  142.274056ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:00 | 500 |  6.310633005s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:57:37 | 200 | 28.148004687s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:57:37 | 200 |  170.734353ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:37 | 200 |  173.353169ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:37 | 200 |  181.021282ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:38 | 200 |  161.595083ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:38 | 200 |  163.123491ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:49 | 200 | 12.125778088s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/05/14 - 19:57:50 | 200 |  189.378787ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:50 | 200 |  200.512367ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:50 | 200 |  161.146488ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:50 | 200 |  164.026929ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/05/14 - 19:57:50 | 200 |  151.777283ms |       127.0.0.1 | POST     "/api/show"
